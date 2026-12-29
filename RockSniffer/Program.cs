@@ -471,7 +471,8 @@ namespace RockSniffer
                 //Open a file stream, write access, no sharing
                 using (FileStream fstream = new FileStream(file, FileMode.Truncate, FileAccess.Write, FileShare.None))
                 {
-                    image.Save(fstream, ImageFormat.Jpeg);
+                    lock (image)
+                        image.Save(fstream, ImageFormat.Jpeg);
                 }
             }
             catch (Exception e)
